@@ -13,9 +13,9 @@
 
 set_property board_part xilinx.com:vck190:part0:* [current_project]
 
-# Instatiate CED design with configurable properties
+# Instantiate CED design with configurable properties
 
-instantiate_example_design -template xilinx.com:design:edf_base:1.0 -design vitis_design
+instantiate_example_design -template xilinx.com:design:edf_base:* -design vitis_design
 
 validate_bd_design
 save_bd_design

@@ -7,19 +7,16 @@
 
 #tools
 VIVADO  = $(XILINX_VIVADO)/bin/vivado
-DTC     = $(XILINX_VITIS)/bin/dtc
 BOOTGEN = $(XILINX_VITIS)/bin/bootgen
 XSCT    = $(XILINX_VITIS)/bin/xsct
 
 #platform specific
 PLATFORM = xilinx_vck190_base
-CPU_ARCH = a72
-BOARD    = versal-vck190-reva-x-ebm-01-reva
-CORE     = psv_cortexa72_0
+BOARD    = versal-vck190-rev1.1-x-ebm-01-reva
 
 #versioning
-VERSION          ?= 202610_1
-VER              ?= 202610.1
+VERSION          ?= 202620_1
+VER              ?= 202620.1
 
 #common
 TOP_DIR         ?= $(shell readlink -f .)
@@ -27,8 +24,6 @@ TOP_DIR         ?= $(shell readlink -f .)
 #hw related
 XSA_DIR         ?= $(TOP_DIR)/hw/build
 XSA             ?= $(XSA_DIR)/hw.xsa
-RP_XSA          ?= $(XSA_DIR)/rp/rp.xsa
-STATIC_XSA      ?= $(XSA_DIR)/static.xsa
 HW_EMU_XSA      ?= $(XSA_DIR)/hw_emu/hw_emu.xsa
 PRE_SYNTH       ?= TRUE
 
@@ -47,9 +42,9 @@ PLATFORM_SW_SRC  = $(TOP_DIR)/platform
 PLATFORM_DIR      = $(TOP_DIR)/platform_repo
 
 #flow related
-PREBUILT_LINUX_PATH ?= /opt/xilinx/platform/xilinx-versal-common-v2026.1
-ifneq ($(wildcard $(TOP_DIR)/xilinx-versal-common-v2026.1),)
-	PREBUILT_LINUX_PATH ?= $(TOP_DIR)/xilinx-versal-common-v2026.1
+PREBUILT_LINUX_PATH ?= /opt/xilinx/platform/xilinx-versal-common-v2026.2
+ifneq ($(wildcard $(TOP_DIR)/xilinx-versal-common-v2026.2),)
+	PREBUILT_LINUX_PATH ?= $(TOP_DIR)/xilinx-versal-common-v2026.2
 endif
 
 #Absolute paths
@@ -57,14 +52,6 @@ endif
 ifneq ("$(wildcard $(XSA))","")
   XSA_ABS ?= $(realpath $(XSA))
   override XSA := $(realpath $(XSA_ABS))
-endif
-ifneq ("$(wildcard $(HW_EMU_XSA_ABS))","")
-  HW_EMU_XSA_ABS ?= $(realpath $(HW_EMU_XSA))
-  override HW_EMU_XSA := $(realpath $(HW_EMU_XSA_ABS))
-endif
-ifneq ("$(wildcard $(PREBUILT_LINUX_PATH_ABS))","")
-  PREBUILT_LINUX_PATH_ABS ?= $(realpath $(PREBUILT_LINUX_PATH))
-  override PREBUILT_LINUX_PATH := $(realpath $(PREBUILT_LINUX_PATH_ABS))
 endif
 
 #common targets
@@ -86,5 +73,5 @@ else
 	$(info Found Platform Images at $(PREBUILT_LINUX_PATH))
 endif
 ifeq ($(PREBUILT_LINUX_PATH),)
-	$(error ERROR: 'PREBUILT_LINUX_PATH' is not accesible, please set this flag to path containing common software)
+	$(error ERROR: 'PREBUILT_LINUX_PATH' is not accessible, please set this flag to path containing common software)
 endif

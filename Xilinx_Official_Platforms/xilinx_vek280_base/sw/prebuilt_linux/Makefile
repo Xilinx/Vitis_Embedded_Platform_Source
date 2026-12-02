@@ -9,7 +9,6 @@ TOP_DIR = $(CWD)/../../
 include $(TOP_DIR)/platform.mk
 
 SYSTEM_USER_DTSI = $(CWD)/user_dts/system-user.dtsi
-#SYSTEM_CONF_DTS  = $(CWD)/user_dts/system-conf.dtsi
 PDI_FILE         = $(SW_DIR)/hw.pdi
 DTB_PATH         = $(CWD)/dtb_gen
 

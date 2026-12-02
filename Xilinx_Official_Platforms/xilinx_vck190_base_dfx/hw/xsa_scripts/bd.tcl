@@ -13,7 +13,7 @@
 
 set_property board_part xilinx.com:vck190:part0:* [current_project]
 
-# Instatiate CED design with configurable properties
+# Re-apply the apertures of the reconfigurable partition BD to the VitisRegion BDC cell
 
 
 proc assign_bdc_apertures {rm_bd top_bd bdc_cell} {
@@ -33,7 +33,8 @@ proc assign_bdc_apertures {rm_bd top_bd bdc_cell} {
   current_bd_design ${old_bd}
 }
 
-instantiate_example_design -template xilinx.com:design:versal_dfx_platform:1.0 -design vitis_design -options { Clock_Options.VALUE {clk_out1 625 0 true clk_out2 100.000 1 false} Include_AIE.VALUE true IRQS.VALUE 32}
+# Instantiate CED design with configurable properties
+instantiate_example_design -template xilinx.com:design:versal_dfx_platform:* -design vitis_design -options { Clock_Options.VALUE {clk_out1 625 0 true clk_out2 100.000 1 false} Include_AIE.VALUE true IRQS.VALUE 32}
 
 assign_bdc_apertures [get_files VitisRegion.bd] [get_files vitis_design.bd] VitisRegion
 

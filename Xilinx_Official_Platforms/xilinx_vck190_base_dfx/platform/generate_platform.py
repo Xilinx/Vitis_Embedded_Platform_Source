@@ -35,16 +35,8 @@ client = vitis.create_client()
 
 
 client.update_workspace(path=platform_out)
-#rp_info_args = client.add_rp_info_args(rp_xsa_path=rp_xsa_path)
 
-#platform = client.create_platform_component(name = platform_name, hw_design = static_xsa_path,os = "linux",cpu = "psv_cortexa72",domain_name = "linux_psv_cortexa72",generate_dtb = True,rp_info_args = rp_info_args)
-
-#platform = client.get_component(name=platform_name)
-
-#client.delete_component(name=platform_name)
-
-#advanced_options = client.create_advanced_options_dict(board_dtsi="versal-vck190-reva-x-ebm-01-reva",user_dtsi=$user_dtsi",dt_overlay="0",dt_zocl="1")
-advanced_options = client.create_advanced_options_dict(board_dtsi="versal-vck190-reva-x-ebm-01-reva",user_dtsi=user_dtsi,dt_overlay="0",dt_zocl="1")
+advanced_options = client.create_advanced_options_dict(board_dtsi="versal-vck190-rev1.1-x-ebm-01-reva",user_dtsi=user_dtsi,dt_overlay="0",dt_zocl="1")
 
 rp_info_args = client.add_rp_info_args(rp_xsa_path=rp_xsa_path)
 

@@ -20,7 +20,6 @@ if { $list_projs eq "" } {
     set projName "my_project"
     set my_board [get_board_parts xilinx.com:vek385_1:part0:* -latest_file_version]
     create_project $projName ./$projName -part [get_property PART_NAME [get_board_parts $my_board]] 
-    #create_project $projName ./$projName -part xc2ve3858-ssva2112-2MP-e-S
 
     set_property board_part $my_board [current_project]
   }

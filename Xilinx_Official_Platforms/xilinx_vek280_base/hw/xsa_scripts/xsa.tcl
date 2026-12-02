@@ -12,7 +12,7 @@ source ../xsa_scripts/update_bd.tcl
 #For Questa Simulator
 source ../data/questa_sim.tcl 
 
-# write reference_bd.tcl for tcl based platfrom sources
+# write reference_bd.tcl for tcl based platform sources
 #write_bd_tcl -f ../xsa_scripts/reference_bd.tcl
 
 #Generating Wrapper
@@ -22,14 +22,6 @@ source ../data/questa_sim.tcl
 #Generating Target
 generate_target all [get_files ./my_project/my_project.srcs/sources_1/bd/vitis_design/vitis_design.bd]
 update_compile_order -fileset sources_1
-update_compile_order -fileset sim_1
-#set_property top vitis_design_wrapper [current_fileset] 
-
-# Generate simulation top for your entire design which would include
-# aggregated NOC in the form of xlnoc.bd
-# <BS> # uncomment below if noc switch network is not generated verify 
-
-#generate_switch_network_for_noc  
 update_compile_order -fileset sim_1
 
 #Generate the final simulation script which will compile the <syn_top>_sim_wrapper and xlnoc.bd modules also
@@ -42,7 +34,7 @@ file mkdir hw_emu
 write_hw_platform -hw_emu -file hw_emu/hw_emu.xsa
 
 set pre_synth ""
-if { $argc > 1} {
+if { $argc > 2} {
   set pre_synth [lindex $argv 2]
 }
 
@@ -52,7 +44,7 @@ if {$pre_synth} {
   write_hw_platform -hw -force -file hw.xsa
 } else {
 
-  #Post_implememtation Platform
+  #Post_implementation Platform
   # Synthesis Run
   launch_runs synth_1 -jobs 20
   wait_on_run synth_1
@@ -71,7 +63,10 @@ if {$pre_synth} {
 set board vek280
 set fd [open README.hw w] 
 
-set board [lindex $argv 0]
+# platform name from -tclargs overrides the default set above
+if { $argc > 0 } {
+  set board [lindex $argv 0]
+}
 
 puts $fd "##########################################################################"
 puts $fd "This is a brief document containing design specific details for : ${board}"

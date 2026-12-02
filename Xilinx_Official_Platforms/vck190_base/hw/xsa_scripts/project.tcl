@@ -21,7 +21,6 @@ if { $list_projs eq "" } {
     set_param board.repoPaths $::env(XILINX_VIVADO)/data/xhub/boards/XilinxBoardStore/boards/Xilinx
     set projName "my_project"
     set my_board [get_board_parts xilinx.com:vck190:part0:* -latest_file_version]
-#    set my_board [get_board_parts xilinx.com:vck190_newl:part0:* -latest_file_version]
     create_project $projName ./$projName -part [get_property PART_NAME [get_board_parts $my_board]] 
     set_property board_part $my_board [current_project]
   }

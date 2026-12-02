@@ -10,15 +10,11 @@ TCL_SOURCE=xsa_scripts/xsa.tcl
 
 .PHONY: all xsa
 
-## add metadata for v++ package to generate system.dtb and BOOT.BIN
-metadata: $(METADATA)
-	$(MAKE) -C metadata all
-
 all xsa : $(XSA)
 $(XSA): $(TCL_SOURCE)
-	$(VIVADO) -mode batch -notrace -source $(TCL_SOURCE) -tclargs $(PLATFORM_NAME) $(VER) $(PRE_SYNTH) "dynamic_reload"
+	$(VIVADO) -mode batch -notrace -source $(TCL_SOURCE) -tclargs $(PLATFORM_NAME) $(VER) $(PRE_SYNTH)
 
 clean:
 	$(RM) -r vivado* build .Xil *dynamic* *.log* *.xpe *.xsa 
-	${RM} -r $(PLATFORM_DIR)
-	$(RM) -r $(TOP_DIR)/hw/zocl.dtsi $(TOP_DIR)/hw/zocl_dtsi_extracted/boot.bin-extracted
+	$(RM) -r metadata_extracted/boot.bin-extracted metadata.bma 
+	$(RM) -r ../bma_component/soc-prebuilt-firmware

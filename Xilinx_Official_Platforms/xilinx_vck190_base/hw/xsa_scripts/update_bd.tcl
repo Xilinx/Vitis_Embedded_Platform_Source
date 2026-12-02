@@ -32,7 +32,7 @@
 
 
   # Create instance: clk_wizard_0, and set properties
-  set clk_wizard_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wizard:1.0 clk_wizard_0 ]
+  set clk_wizard_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wizard:* clk_wizard_0 ]
   set_property -dict [list \
     CONFIG.CE_TYPE {HARDSYNC} \
     CONFIG.CLKOUT_DRIVES {MBUFGCE,BUFG,BUFG,BUFG,BUFG,BUFG,BUFG} \
@@ -115,7 +115,6 @@ set_property platform.design_intent.server_managed false [current_project]
 set_property platform.design_intent.external_host false [current_project]
 set_property platform.design_intent.datacenter false [current_project]
 set_property platform.uses_pr  "false" [current_project]
-set_property platform.emu.dr_bd_inst_path {vitis_design_wrapper_sim_wrapper/vitis_design_wrapper_i/vitis_design_i} [current_project]
 
 #setting Platform level param to have PDI in hw xsa
 set_param platform.forceEnablePreSynthPDI true

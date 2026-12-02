@@ -3,7 +3,7 @@
 # Copyright (C) 2022-2026 Advanced Micro Devices, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #******************************************************************************
-#added since vrk160 is EA part in 2026.1
+#added since vrk160 is EA part in 2026.2
 enable_beta_device*
 
 file mkdir build 
@@ -12,12 +12,17 @@ source ../xsa_scripts/project.tcl
 source ../xsa_scripts/bd.tcl
 source ../xsa_scripts/update_bd.tcl
 
+## generate Metadata for boot.bin creation
+source ../xsa_scripts/boot_metadata.tcl
+
+import_files -norecurse ../metadata.bma
+
 #custom_platform.tcl to be used to update bd over top of CED based bd for custom platform flow
 ##For creating a non-CED based custom platform, user can comment "source ../xsa_scripts/create_bd.tcl" and update custom_platform.tcl
 source ../xsa_scripts/custom_platform.tcl
 
 
-# write reference_bd.tcl for tcl based platfrom sources
+# write reference_bd.tcl for tcl based platform sources
 #write_bd_tcl -f ../xsa_scripts/reference_bd.tcl
 
 #Generating Target
@@ -37,7 +42,7 @@ launch_simulation -step elaborate
 file mkdir hw_emu
 write_hw_platform -hw_emu -file hw_emu/hw_emu.xsa
 set pre_synth ""
-if { $argc > 1} {
+if { $argc > 2} {
   set pre_synth [lindex $argv 2]
 }
 
@@ -48,7 +53,7 @@ if {$pre_synth} {
 
 } else {
 
-  #Post_implememtation Platform
+  #Post_implementation Platform
   # Synthesis Run
   launch_runs synth_1 -jobs 20
   wait_on_run synth_1
@@ -62,7 +67,6 @@ if {$pre_synth} {
   open_run impl_1
   
   
-# Generating dynamic reload extensible XSA as default hardware platform
   write_hw_platform -hw -force -include_bit -file hw.xsa 
 
 }
@@ -72,7 +76,10 @@ set board vrk160
 
 set fd [open README.hw w] 
 
-set board [lindex $argv 0]
+# platform name from -tclargs overrides the default set above
+if { $argc > 0 } {
+  set board [lindex $argv 0]
+}
 
 puts $fd "##########################################################################"
 puts $fd "This is a brief document containing design specific details for : ${board}"

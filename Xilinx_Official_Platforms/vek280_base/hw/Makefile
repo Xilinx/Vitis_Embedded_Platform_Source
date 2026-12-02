@@ -17,4 +17,5 @@ $(XSA): $(TCL_SOURCE)
 
 clean:
 	$(RM) -r vivado* build .Xil *dynamic* *.log* *.xpe 
-	$(RM) -r $(TOP_DIR)/hw/zocl.dtsi $(TOP_DIR)/hw/zocl_dtsi_extracted/boot.bin-extracted
+	$(RM) -r metadata_extracted/boot.bin-extracted metadata.bma 
+	$(RM) -r ../bma_component/soc-prebuilt-firmware

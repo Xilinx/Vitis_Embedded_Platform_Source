@@ -16,9 +16,6 @@ help::
 	@echo '  make all'
 	@echo '      Command used to generate platform with pre-built software components.'
 	@echo ''
-	@echo '  make all PREBUILT_LINUX_PATH=<path/to/common_sw/dir'
-	@echo '			 Command used to generate platform with pre-built software components. By default, makefile looks for pre-built images in current directory or /opt/xilinx/platform/. Path to pre-built common images present in another dir can be passed to makefile manually using this command'
-	@echo ''
 	@echo '  *************************************************************************************************************'
 	@echo '  *                                                                                                           *'
 	@echo '  *  Please download Prebuilt Image using the following URL :																								 *'
@@ -31,7 +28,6 @@ help::
 	@echo '      Command used to generate platform with post-impl xsa and pre-built software components.'
 	@echo '      By default, PRE_SYNTH=TRUE.'
 	@echo ''
-	@echo '  make linux XSA=/home/user/$(PLATFORM_NAME)/vivado/build/$(PLATFORM_NAME).xsa'
 	@echo '  make platform'
 	@echo '      Run these commands when XSA is already built in some other folder and no modifications are needed to it.'
 	@echo '      XSA should point to $(PLATFORM_NAME).xsa file.'
@@ -40,7 +36,7 @@ help::
 	@echo '      Command to remove all the generated files.'
 	@echo ''
 
-.PHONY: all xsa linux platform clean
+.PHONY: all xsa platform clean
 
 xsa: $(XSA)
 
@@ -51,7 +47,7 @@ all platform: $(XSA)
 
 	@echo "INFO: Creating Platform $(PLATFORM_NAME)"
 
-	vitis -s $(PLATFORM_SW_SRC)/generate_platform.py --platform_name $(PLATFORM_NAME) --xsa_path $(XSA)  --platform_out $(PLATFORM_DIR) --dtsi $(DTSI_FILES) 
+	vitis -s $(PLATFORM_SW_SRC)/generate_platform.py --platform_name $(PLATFORM_NAME) --xsa_path $(XSA)  --platform_out $(PLATFORM_DIR)  
 
 	@echo 'Platform build complete'
 	

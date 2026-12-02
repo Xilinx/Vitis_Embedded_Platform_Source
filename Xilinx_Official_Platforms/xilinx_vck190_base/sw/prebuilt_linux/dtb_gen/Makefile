@@ -19,9 +19,6 @@ gen_sdt:
  
 gen_dtb:
 	$(RM) -rf system.dtb
-	#source lopper_settings.sh; \
-	#export LOPPER_DTC_FLAGS="-b 0 -@"; \
-	#lopper -f --enhanced -O . -i ./lopper/lopper/lops/lop-a72-imux.dts $(SDT_OUT)/system-top.dts system.dtb -- gen_domain_dts psv_cortexa72_0 linux_dt
 	#use lopper from TA
 	
 	lopper -f --enhanced -O . -i lop-a72-imux.dts $(SDT_OUT)/system-top.dts system.dtb -- gen_domain_dts psv_cortexa72_0 linux_dt
